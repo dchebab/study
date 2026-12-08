@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Physics: Gravitation + Kepler</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mut:#5b6572;--ac:#2457c5;--bd:#d5dae1}
+html.dark{--bg:#111418;--card:#1b2027;--tx:#e6e9ee;--mut:#9aa4b2;--ac:#7aa2ff;--bd:#2c333d}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:12px 0}
+h1{font-size:21px;margin:4px 0}h2{font-size:17px;margin:4px 0 6px;color:var(--ac)}ul{margin:4px 0;padding-left:20px}
+.m{color:var(--mut);font-size:.92em}.f{font-family:ui-monospace,Menlo,monospace;font-size:.95em}
+details{margin:6px 0}summary{cursor:pointer;font-weight:600}
+#dk{float:right;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 10px;font:inherit}
+</style><script>if(localStorage.study_dark==='1')document.documentElement.classList.add('dark')</script></head><body><main><button id="dk" onclick="document.documentElement.classList.toggle(`dark`);localStorage.study_dark=document.documentElement.classList.contains(`dark`)?`1`:`0`">Dark</button>
+<h1>Gravitation + Kepler card</h1><p class="m">Quiz P6. Do each problem in your head first, then open the answer.</p>
+<div class="c"><h2>Formulas</h2><ul class="f">
+<li>F = G·m₁m₂ / r²   (G = 6.67×10⁻¹¹, a universal constant: same everywhere)</li>
+<li>g = GM / R²   (surface gravity of a planet)</li>
+<li>orbital speed v = √(GM / r)</li>
+<li>Kepler 3: T² ∝ r³</li></ul>
+<p class="m">Ratio rule: change r by ×k → F changes by ×1/k². Double both masses → ×4. Farther orbit = slower and longer period.</p></div>
+<div class="c"><h2>Practice</h2>
+<details><summary>1. Distance between two masses triples. New force?</summary><p>1/9 of the original (r² → 9).</p></details>
+<details><summary>2. Planet has 2× Earth's mass and 2× its radius. Surface g?</summary><p>g ∝ M/R² = 2/4 = ½ → about 4.9 m/s².</p></details>
+<details><summary>3. Satellite moves to an orbit 4× farther out. Speed?</summary><p>v ∝ 1/√r → ½ the speed.</p></details>
+<details><summary>4. Orbit radius doubles. Period?</summary><p>T ∝ r^(3/2) → 2^1.5 ≈ 2.8× longer.</p></details>
+<details><summary>5. Trap: does a satellite's own mass change its orbital speed?</summary><p>No. v = √(GM/r) uses only the planet's mass M.</p></details></div>
+</main></body></html>
