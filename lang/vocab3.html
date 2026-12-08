@@ -39,7 +39,7 @@ label.ck input{width:20px;height:20px}
 select{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);min-height:44px}
 .muted{color:var(--mut)}
 @media(max-width:520px){main{padding:10px}.big{font-size:26px}}
-</style></head><body>
+</style><style>html.dark{background:#111}html.dark body{filter:invert(.92) hue-rotate(180deg)}#dm{position:fixed;top:10px;right:10px;z-index:9;padding:6px 10px;border-radius:8px;border:1px solid #888;background:#fff;cursor:pointer;font:inherit}</style></head><body>
 <header><h1>AP Lang Vocab - 60 Words</h1>
 <nav id="nav"></nav></header>
 <main id="main"></main>
@@ -269,4 +269,4 @@ document.addEventListener("keydown",function(e){
 });
 window.VOCAB={W:W,makeQ:makeQ,TYPES:TYPES,PAIRS:PAIRS};
 render();
-</script></body></html>
+</script><button id="dm">Dark mode</button><script>(function(){var h=document.documentElement,b=document.getElementById("dm");function set(d){h.classList.toggle("dark",d);b.textContent=d?"Light mode":"Dark mode";try{localStorage.setItem("vocab3_dark",d?"1":"0")}catch(e){}}var saved=null;try{saved=localStorage.getItem("vocab3_dark")}catch(e){}set(saved?saved==="1":matchMedia("(prefers-color-scheme: dark)").matches);b.onclick=function(){set(!h.classList.contains("dark"))}})()</script></body></html>
