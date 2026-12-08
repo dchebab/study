@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Lang Vocab Quiz - List 3 Study Tool</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mut:#5d6677;--line:#dde1e8;--acc:#2a5bd7;--accl:#e8efff;--ok:#1f8a4c;--okl:#e3f5ea;--bad:#c33a3a;--badl:#fde8e8;--new:#b45309;--newl:#fff3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px 0;position:sticky;top:0;z-index:5}
+h1{font-size:19px;margin:0 0 8px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:0 0 auto;border:0;background:none;padding:12px 14px;font:inherit;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
+nav button.on{color:var(--acc);border-color:var(--acc)}
+main{max-width:820px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+button.b{font:inherit;font-weight:600;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:10px;padding:12px 18px;min-height:48px;cursor:pointer}
+button.b.sec{background:#fff;color:var(--acc)}
+button.b:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pos{color:var(--mut);font-style:italic;font-size:.9em}
+.tag{display:inline-block;font-size:.72em;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--newl);color:var(--new);vertical-align:middle}
+.hook{color:var(--mut);font-size:.93em}
+h2{font-size:18px;margin:18px 0 8px}
+.big{font-size:30px;font-weight:700;margin:0}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:2px solid var(--line);border-radius:10px;padding:14px;margin:8px 0;min-height:52px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--accl)}
+.opt .n{display:inline-block;width:26px;font-weight:700;color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:var(--okl)}
+.opt.bad{border-color:var(--bad);background:var(--badl)}
+.fb{padding:12px;border-radius:10px;margin-top:10px}
+.fb.ok{background:var(--okl)}.fb.bad{background:var(--badl)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.hide .def{visibility:hidden}.hide .hook{visibility:hidden}
+.hide .w:hover .def,.hide .w:hover .hook,.hide .w:active .def,.hide .w:active .hook{visibility:visible}
+.w{padding:10px 0;border-bottom:1px solid var(--line)}.w:last-child{border:0}
+.pair{padding:10px 0;border-bottom:1px solid var(--line)}.pair:last-child{border:0}
+label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding-right:12px}
+label.ck input{width:20px;height:20px}
+select{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);min-height:44px}
+.muted{color:var(--mut)}
+@media(max-width:520px){main{padding:10px}.big{font-size:26px}}
+</style></head><body>
+<header><h1>AP Lang Vocab - 60 Words</h1>
+<nav id="nav"></nav></header>
+<main id="main"></main>
+<script>
+"use strict";
+// [list, word, pos, definition, hook, example with ____]
+var D=[
+[3,"Abscond","verb","To leave suddenly and secretly, often to avoid capture.","AB-scond: a thief ab-sconding with the loot.","After taking the money, the clerk tried to ____ before anyone noticed."],
+[3,"Aesthetic","adj","Relating to beauty or the appreciation of beauty.","Think art: ES-thetic is about what looks beautiful.","The architect chose the stone for its ____ appeal, not for its low cost."],
+[3,"Colloquial","adj","Informal; used in everyday conversation rather than formal writing.","Sounds like a colloquy, a casual chat.","Saying 'y'all' is ____, so it would look out of place in a formal essay."],
+[3,"Cynical","adj","Distrustful of people's motives; believing others act only from self-interest.","The cynic sneers: 'What's in it for them?'","She was ____ about the politician's promise, sure that he only wanted votes."],
+[3,"Deleterious","adj","Harmful or damaging, especially to health.","Sounds like DELETE: it deletes your health.","The effect of years of smoking on his lungs was ____."],
+[3,"Didactic","adj","Intended to teach, often in a preachy way.","DIDactic: it wants to teach you a lesson (like a fable's moral).","The fable's final line is ____, since it spells out the moral lesson for the reader."],
+[3,"Diatribe","noun","A long, bitter, angry verbal attack.","DIA-TRIBE: a whole tribe gets yelled at.","After the loss, the coach's ____ against the referees lasted ten minutes."],
+[3,"Disillusion","noun","Disappointment on finding that something is not as good as you believed.","DIS + illusion: the illusion is gone.","His ____ with the company grew once he saw how managers really treated workers."],
+[3,"Emphatic","adj","Said or done with force and clarity; stressing a point.","Comes from EMPHASIS.","When asked if she would apologize, her reply was firm and ____: no."],
+[3,"Esoteric","adj","Understood by or meant for only a small group with special knowledge.","ESOTERIC: the secret-club topic.","The professor's lecture was so ____ that only two specialists in the room followed it."],
+[3,"Exhort","verb","To urge someone strongly to do something.","EX-HORT: the coach HORTs you on: 'Come on, do it!'","The captain stood up to ____ the team to give one last effort."],
+[3,"Exploit","verb","To take unfair advantage of someone or something for your own benefit.","Exploit = use someone like a tool.","Some dishonest companies ____ their workers by paying them far too little."],
+[3,"Feasible","adj","Possible and practical to do.","FEASible: it can be done, like a doable feast.","Building the stadium in one month is not ____ with such a small crew."],
+[3,"Mercurial","adj","Changing moods quickly and unpredictably.","Mercury (the thermometer metal) jumps up and down.","Her ____ temper meant nobody knew whether she would be laughing or furious next."],
+[3,"Pedantic","adj","Overly concerned with minor details or rules, and showing off knowledge.","PEDANTic = the nitpicking PEDant.","He was ____ about grammar, even correcting a friend's casual text message."],
+[3,"Poignant","adj","Deeply moving; touching the emotions, often with sadness.","POIGNANT: a point that pierces the heart.","The soldier's last letter home was so ____ that many readers cried."],
+[3,"Premise","noun","A statement or assumption that an argument is based on.","PRE-mise: comes before the conclusion.","The argument fails because its central ____ is false."],
+[3,"Punctilious","adj","Very careful about proper behavior and exact details.","PUNCTUAL-ious: exact about every point of etiquette.","The ____ butler placed every fork exactly one inch from the plate and never broke etiquette."],
+[3,"Reportorial","adj","Relating to a reporter or to reporting the news.","REPORTer-ial.","Her ____ skills, such as interviewing sources and checking facts, got her hired by the newspaper."],
+[3,"Synonymous","adj","Having the same or nearly the same meaning.","SYNONYM-ous.","'Big' and 'large' are ____, so either word works."],
+[1,"Ambivalent","adj","Having mixed or conflicting feelings about something.","AMBI = both: pulled both ways.","He felt ____ about moving: excited for the change but sad to leave his friends."],
+[1,"Avant-Garde","adj","New and experimental; ahead of the mainstream, especially in art.","French for 'advance guard': the front line of new ideas.","The gallery showed ____ sculptures that broke every traditional rule."],
+[1,"Belie","verb","To contradict or give a false impression of.","be-LIE: it gives a lie about the truth.","His calm voice tends to ____ the nervousness he feels inside."],
+[1,"Blithe","adj","Carefree and cheerful, sometimes without proper thought.","BLITHE sounds like BLISS.","Unaware of the danger, the ____ child skipped along the cliff edge."],
+[1,"Crass","adj","Crude and insensitive; lacking refinement.","CRASS: crashes into people's feelings.","Joking during the funeral service was ____ and offended everyone."],
+[1,"Dichotomy","noun","A division into two sharply opposed parts.","DI = two.","The essay explores the ____ between city life and country life."],
+[1,"Disavow","verb","To deny responsibility for or any connection with.","DIS + avow: un-claim it.","The senator was quick to ____ any link to the scandal."],
+[1,"Discerning","adj","Having good judgment; able to tell quality or small differences.","DISCERN = see clearly.","The ____ critic could tell a skilled painting from a clever copy."],
+[1,"Ephemeral","adj","Lasting a very short time.","Think of a mayfly that lives one day.","Snowflakes are ____ here, melting within minutes of landing."],
+[1,"Epigram","noun","A short, witty saying.","EPI-GRAM: a few grams of wit.","Oscar Wilde's best-known ____ is 'I can resist everything except temptation.'"],
+[1,"Equanimity","noun","Calm, even composure, especially under stress.","EQUAL mind: steady no matter what.","She faced the bad news with ____, never once raising her voice."],
+[1,"Fortuitous","adj","Happening by lucky chance.","FORTUne: lucky.","It was purely ____ that we met on the train, since neither of us had planned the trip."],
+[1,"Magnanimous","adj","Generous and forgiving, especially toward a rival.","MAGNA = great + anima = soul: big-hearted.","The winner was ____ in victory, praising the team he had just beaten."],
+[1,"Pacifist","noun","A person who is opposed to war and violence.","PACI = peace.","The ____ refused to join the army because he opposed all war."],
+[1,"Paternalistic","adj","Limiting people's choices 'for their own good,' like a controlling father.","PATER = father.","The ____ rule that adults must approve every student purchase treated teens like children."],
+[1,"Reverent","adj","Showing deep respect and awe.","REVERE.","The visitors fell silent, ____ as they entered the ancient cathedral."],
+[1,"Saccharine","adj","Sickeningly sweet or overly sentimental.","SACCHARIN: artificial sweetener.","The movie's ____ ending, with everyone hugging and crying happily, felt fake."],
+[1,"Staunch","adj","Loyal and firm; steadfast in belief or support.","STAUNCH sounds like STAND: it stands firm.","He remained ____ in his loyalty to the team through every losing season."],
+[1,"Substantiate","verb","To back up a claim with evidence.","SUBSTANCE: give it substance.","You must ____ your claim with quotations from the text."],
+[1,"Validate","verb","To confirm as true, correct, or officially valid.","VALID: make it valid.","The test results helped ____ the scientist's hypothesis."],
+[2,"Acquiesce","verb","To accept or comply quietly, without protest.","ac-QUIET-sce: goes quiet and gives in.","After a long argument, the council agreed to ____ to the mayor's demands."],
+[2,"Belligerent","adj","Hostile and eager to fight.","BELLI = war.","The ____ customer shouted and shoved the cashier."],
+[2,"Callous","adj","Emotionally hard; insensitive to the suffering of others.","CALLUS: hardened skin, hardened heart.","It was ____ of him to laugh while his friend was crying."],
+[2,"Censure","verb","To criticize formally and severely.","CENSURE sounds like CENSOR: official disapproval.","The committee voted to ____ the senator for misusing funds."],
+[2,"Conciliatory","adj","Meant to calm anger or make peace.","CONCILIATE = reconcile.","Her tone was ____, aimed at ending the quarrel."],
+[2,"Despondency","noun","Deep discouragement and loss of hope.","DESPONDENCY sounds like DESPAIR.","After failing the final, his ____ lasted for weeks."],
+[2,"Dubious","adj","Doubtful; uncertain or suspect.","DUBIOUS contains DOUBT.","I am ____ about the claim that one pill cures every disease."],
+[2,"Equivocal","adj","Deliberately vague; open to more than one interpretation.","EQUI-VOCAL: 'equal voices,' two meanings.","The politician's ____ answer let him avoid saying yes or no."],
+[2,"Euphony","noun","Pleasant, harmonious sound in words.","EU = good + PHON = sound.","The poet picked flowing words for their ____, which made the line lovely to hear."],
+[2,"Feign","verb","To pretend; to fake a feeling or condition.","FEIGN sounds like FAKE.","He tried to ____ illness so he could skip the test."],
+[2,"Inherent","adj","Existing as a natural, essential part of something.","IN + HERE: built in.","Some danger is ____ to mountain climbing."],
+[2,"Invective","noun","Harsh, insulting, abusive language.","INVECTIVE: invading with insults.","The angry crowd hurled ____ at the umpire."],
+[2,"Paucity","noun","A small, insufficient amount; scarcity.","PAUCITY sounds like 'poor supply': too few.","Because of the ____ of food, the campers went hungry."],
+[2,"Pragmatic","adj","Practical; focused on what works rather than theory.","PRAGMATIC sounds like PRACTICAL.","Rather than debate theory, the ____ manager picked the plan most likely to work."],
+[2,"Pretentious","adj","Acting more important or cultured than you really are.","PRETENTIOUS: PRETEND to be fancy.","His ____ habit of dropping French phrases into casual talk annoyed his friends."],
+[2,"Prosaic","adj","Plain, dull, and ordinary; lacking poetry.","PROSE, not poetry.","After the trip, she went back to ____ chores like laundry and dishes."],
+[2,"Protuberant","adj","Bulging out; sticking out from a surface.","PRO-TUBER: a potato-like bump.","The ____ tree root made several hikers trip."],
+[2,"Supercilious","adj","Haughty; acting as if you are better than others.","SUPER + cilium (eyebrow): the raised eyebrow of scorn.","His smirk was ____, and he rolled his eyes at everyone he thought was beneath him."],
+[2,"Vindictive","adj","Wanting revenge; spiteful.","VINDICTIVE sounds like VENGEFUL.","Her ____ response to the small insult was to ruin his reputation."],
+[2,"Wrought","adj","Elaborately and skillfully made or shaped (as in wrought iron).","WROUGHT iron: hammered into shape.","Hammered by hand into delicate curls, the ____ iron gate was a work of art."]
+];
+var W=D.map(function(r){return{list:r[0],w:r[1],pos:r[2],def:r[3],hook:r[4],ex:r[5]}});
+var BY={};W.forEach(function(x){BY[x.w]=x});
+// closeness groups: distractors prefer words sharing a group with the answer
+var G=[["Pedantic","Punctilious","Didactic","Pretentious","Supercilious"],["Diatribe","Invective","Censure","Epigram"],["Cynical","Dubious","Disillusion","Despondency","Callous"],["Esoteric","Avant-Garde","Pretentious","Colloquial"],["Exhort","Acquiesce","Feign","Disavow"],["Mercurial","Ambivalent","Equivocal","Blithe"],["Poignant","Saccharine","Reverent"],["Feasible","Pragmatic","Fortuitous"],["Emphatic","Staunch","Magnanimous"],["Colloquial","Prosaic","Reportorial"],["Premise","Substantiate","Validate","Dichotomy"],["Callous","Crass","Belligerent","Vindictive"],["Synonymous","Inherent","Discerning"],["Belie","Disavow","Feign","Abscond"],["Abscond","Exploit","Feign","Exhort"],["Aesthetic","Euphony","Epigram","Prosaic"],["Deleterious","Callous","Vindictive","Protuberant"],["Pacifist","Equanimity","Despondency"],["Equanimity","Paucity","Euphony","Dichotomy"],["Fortuitous","Ephemeral","Inherent"],["Conciliatory","Magnanimous","Acquiesce","Belligerent"],["Wrought","Aesthetic","Protuberant","Avant-Garde"]];
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function distractors(ans){
+  var near={};G.forEach(function(g){if(g.indexOf(ans.w)>=0)g.forEach(function(w){if(w!==ans.w)near[w]=(near[w]||0)+1})});
+  var c=W.filter(function(x){return x.pos===ans.pos&&x.w!==ans.w}).map(function(x){return{x:x,s:(near[x.w]||0)*10+Math.random()}});
+  c.sort(function(a,b){return b.s-a.s});
+  // take 2 closest, then 1 random from the rest of the top 6 for variety
+  var top=c.slice(0,2).map(function(o){return o.x});
+  var rest=shuf(c.slice(2,7).map(function(o){return o.x}));
+  return top.concat(rest.slice(0,1));
+}
+function makeQ(word,type){
+  var a=BY[word],d=distractors(a),all=shuf([a].concat(d));
+  var q={word:word,type:type,pos:a.pos,choices:all.map(function(x){return{w:x.w,pos:x.pos,text:type==="w2d"?x.def:x.w}})};
+  q.answerIdx=all.indexOf(a);
+  if(type==="d2w")q.prompt="Which "+(a.pos==="adj"?"adjective":a.pos)+" matches this definition?<br><b>"+esc(a.def)+"</b>";
+  else if(type==="w2d")q.prompt="What does <b>"+esc(a.w)+"</b> ("+a.pos+") mean?";
+  else q.prompt="Choose the "+(a.pos==="adj"?"adjective":a.pos)+" that best completes the sentence.<br><b>"+esc(a.ex)+"</b>";
+  return q;
+}
+var TYPES=["d2w","w2d","fib"];
+// ---------- state ----------
+var flagged=[];try{flagged=JSON.parse(localStorage.getItem("vocab3_flagged")||"[]")}catch(e){}
+function saveFlags(){try{localStorage.setItem("vocab3_flagged",JSON.stringify(flagged))}catch(e){}}
+var tab="words",hideDefs=false,learnI=0,Z=null,qopts={scope:"new",types:{d2w:true,w2d:true,fib:true}};
+var TABS=[["words","Words"],["learn","Learn New"],["quiz","Quiz"],["cards","Cards"],["pairs","Confusable Pairs"],["flagged","Flagged"]];
+var PAIRS=[
+["Pedantic","Punctilious","Pedantic is annoying nitpicking and showing off; punctilious is careful and proper, usually a compliment."],
+["Didactic","Pedantic","Didactic means teaching (a moral); pedantic means fussing over small details to show off."],
+["Diatribe","Invective","A diatribe is a whole long angry speech; invective is the insulting words themselves."],
+["Cynical","Disillusion","Cynical is the lasting attitude of distrust; disillusion is the moment or feeling of disappointment that can lead to it."],
+["Esoteric","Pretentious","Esoteric means only experts understand it; pretentious means someone is acting fancier than they are."],
+["Exhort","Acquiesce","Exhort means to push someone to act; acquiesce means to give in quietly yourself."],
+["Mercurial","Ambivalent","Mercurial means moods swing over time; ambivalent means two conflicting feelings at once about one thing."],
+["Poignant","Saccharine","Poignant is genuine, touching emotion; saccharine is too sweet and fake-feeling sentiment."],
+["Feasible","Pragmatic","Feasible describes a plan that can be done; pragmatic describes a person or approach focused on what works."],
+["Emphatic","Staunch","Emphatic describes forceful statements; staunch describes loyal, firm supporters or beliefs."],
+["Colloquial","Prosaic","Colloquial is informal everyday speech; prosaic is plain and dull writing or life."],
+["Premise","Substantiate","A premise is the starting claim of an argument (a noun); to substantiate is to prove a claim with evidence (a verb)."],
+["Supercilious","Pretentious","Supercilious looks down on others with scorn; pretentious tries to look important or cultured."],
+["Equivocal","Ambivalent","Equivocal means deliberately vague wording; ambivalent means genuinely mixed feelings."],
+["Censure","Invective","Censure is an official, formal criticism (a verb); invective is abusive language (a noun)."],
+["Callous","Crass","Callous means not caring about suffering; crass means crude and tasteless in behavior."],
+["Synonymous","Inherent","Synonymous means same meaning; inherent means built in as a natural part."],
+["Belie","Disavow","Belie means to contradict or give a false picture of something; disavow means to deny you are connected to it."],
+["Validate","Substantiate","Validate confirms something is true or valid; substantiate supplies evidence to support a claim."],
+["Magnanimous","Conciliatory","Magnanimous is generous toward a rival, often after winning; conciliatory is trying to make peace and calm anger."],
+["Belligerent","Vindictive","Belligerent wants to fight right now; vindictive wants revenge later for a wrong."],
+["Dubious","Equivocal","Dubious means doubtful or suspect; equivocal means purposely unclear or open to two readings."],
+["Aesthetic","Euphony","Aesthetic is about beauty in general; euphony is specifically pleasing sound."],
+["Avant-Garde","Esoteric","Avant-garde is new and experimental; esoteric is understood by only a few experts."],
+["Paternalistic","Didactic","Paternalistic restricts choices 'for your own good'; didactic lectures to teach a lesson."],
+["Pacifist","Conciliatory","A pacifist opposes all war (a noun for a person); conciliatory describes a calming, peace-seeking tone."],
+["Equanimity","Despondency","Equanimity is calm under stress; despondency is hopeless discouragement."],
+["Ephemeral","Fortuitous","Ephemeral means short-lived; fortuitous means happening by lucky chance."],
+["Abscond","Feign","Abscond means to run away secretly; feign means to pretend."],
+["Exploit","Validate","Exploit means to use unfairly for your gain; validate means to confirm as correct."],
+["Reportorial","Colloquial","Reportorial relates to news reporting; colloquial relates to casual speech."],
+["Deleterious","Callous","Deleterious means harmful (to health or well-being); callous means unfeeling."]
+];
+// ---------- rendering ----------
+var $=function(id){return document.getElementById(id)};
+function nav(){$("nav").innerHTML=TABS.map(function(t){return'<button data-t="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'">'+t[1]+(t[0]==="flagged"?" ("+flagged.length+")":"")+'</button>'}).join("");
+  Array.prototype.forEach.call($("nav").children,function(b){b.onclick=function(){tab=b.getAttribute("data-t");if(tab!=="quiz")Z=null;render()}})}
+
+var cS="new",cDeck=null,cI=0,cFlip=false;
+function vCards(){nav();
+  if(!cDeck){var pool=W.filter(function(x){return cS==="new"?x.list===3:cS==="review"?x.list!==3:cS==="flagged"?flagged.indexOf(x.w)>=0:true});cDeck=pool.slice().sort(function(){return Math.random()-.5});cI=0;cFlip=false}
+  var head='<div class="card row"><select id="cs"><option value="new">New 20</option><option value="review">Review 40</option><option value="all">All 60</option><option value="flagged">Flagged ('+flagged.length+')</option></select><button class="b sec" id="csh">Shuffle</button></div>';
+  if(!cDeck.length){$("main").innerHTML=head+'<div class="card">No cards in this set.</div>';bindC();return}
+  if(cI>=cDeck.length){$("main").innerHTML=head+'<div class="card"><h2 style="margin-top:0">Deck done.</h2><button class="b" id="cr">Go again</button></div>';bindC();$("cr").onclick=function(){cDeck=null;vCards()};return}
+  var x=cDeck[cI];
+  $("main").innerHTML=head+'<div class="bar"><i style="width:'+(cI/cDeck.length*100)+'%"></i></div><div class="card" id="cf" style="cursor:pointer;min-height:180px"><div class="muted">Card '+(cI+1)+' of '+cDeck.length+' - tap or Space to flip</div>'+(cFlip?'<p class="big">'+esc(x.w)+' <span class="pos" style="font-size:.5em">'+x.pos+'</span></p><p><b>Meaning:</b> '+esc(x.def)+'</p><p class="hook"><b>Hook:</b> '+esc(x.hook)+'</p>':'<p class="big">'+esc(x.w)+' <span class="pos" style="font-size:.5em">'+x.pos+'</span></p><p class="muted">Say the meaning out loud, then flip.</p>')+'</div><div class="row"><button class="b sec" id="ca">Again (flag)</button><button class="b" id="cg">Got it</button></div><p class="muted">Keys: Space flip, 1 again, 2 got it.</p>';
+  bindC();
+  $("cf").onclick=function(){cFlip=!cFlip;vCards()};
+  $("ca").onclick=function(){if(flagged.indexOf(x.w)<0){flagged.push(x.w);try{localStorage.setItem("vocab3_flagged",JSON.stringify(flagged))}catch(e){}}cDeck.push(x);cI++;cFlip=false;vCards()};
+  $("cg").onclick=function(){cI++;cFlip=false;vCards()};
+}
+function bindC(){var c=$("cs");c.value=cS;c.onchange=function(){cS=this.value;cDeck=null;vCards()};$("csh").onclick=function(){cDeck=null;vCards()}}
+document.addEventListener("keydown",function(e){if(tab!=="cards")return;var f=$("cf");if(!f)return;if(e.key===" "){e.preventDefault();f.click()}else if(e.key==="1"){$("ca").click()}else if(e.key==="2"){$("cg").click()}});
+function render(){nav();({words:vWords,learn:vLearn,quiz:vQuiz,cards:vCards,pairs:vPairs,flagged:vFlagged})[tab]()}
+function wordRow(x){return'<div class="w"><b>'+esc(x.w)+'</b> <span class="pos">'+x.pos+'</span> '+(flagged.indexOf(x.w)>=0?'<span class="tag">flagged</span>':'')+'<div class="def">'+esc(x.def)+'</div><div class="hook">Hook: '+esc(x.hook)+'</div></div>'}
+function vWords(){
+  var nw=W.filter(function(x){return x.list===3}),old=W.filter(function(x){return x.list!==3});
+  $("main").innerHTML='<div class="card row"><label class="ck"><input type="checkbox" id="hd" '+(hideDefs?"checked":"")+'> Hide definitions and hooks (self-test; hover or tap a word to peek)</label></div>'+
+  '<div class="card'+(hideDefs?" hide":"")+'"><h2 style="margin-top:0">New (List 3) <span class="tag">priority, 20 words</span></h2>'+nw.map(wordRow).join("")+'</div>'+
+  '<div class="card'+(hideDefs?" hide":"")+'"><h2 style="margin-top:0">Review (Lists 1-2) <span class="muted">40 words</span></h2>'+old.map(wordRow).join("")+'</div>';
+  $("hd").onchange=function(){hideDefs=this.checked;vWords()};
+}
+function vLearn(){
+  var nw=W.filter(function(x){return x.list===3});
+  if(learnI>=nw.length){$("main").innerHTML='<div class="card"><h2 style="margin-top:0">You have seen all 20 new words.</h2><p>Ready to be quizzed on them?</p><div class="row"><button class="b" id="rd">I am ready: start the quiz</button><button class="b sec" id="rs">Start over</button></div></div>';
+    $("rd").onclick=function(){qopts.scope="new";startQuiz(["new"])};$("rs").onclick=function(){learnI=0;vLearn()};return}
+  var x=nw[learnI];
+  $("main").innerHTML='<div class="bar"><i style="width:'+(learnI/nw.length*100)+'%"></i></div><div class="card"><div class="muted">Word '+(learnI+1)+' of '+nw.length+'</div><p class="big">'+esc(x.w)+' <span class="pos" style="font-size:.5em">'+x.pos+'</span></p><p><b>Meaning:</b> '+esc(x.def)+'</p><p class="hook"><b>Hook:</b> '+esc(x.hook)+'</p><p><b>Example:</b> '+esc(x.ex).replace("____","<b>"+esc(x.w.toLowerCase())+"</b>")+'</p><div class="row"><button class="b sec" id="pv" '+(learnI?"":"disabled")+'>Back</button><button class="b" id="nx">'+(learnI===nw.length-1?"Finish":"Next")+'</button></div><p class="muted" style="margin-bottom:0">Keyboard: Enter for next.</p></div>';
+  $("pv").onclick=function(){learnI--;vLearn()};$("nx").onclick=function(){learnI++;vLearn()};
+}
+function vQuiz(){
+  if(Z){return qScreen()}
+  var cnt=function(s){return poolFor(s).length};
+  $("main").innerHTML='<div class="card"><h2 style="margin-top:0">Choose scope</h2><select id="sc"><option value="new">New 20 (List 3)</option><option value="review">Review 40 (Lists 1-2)</option><option value="all">All 60</option><option value="flagged">Flagged only ('+flagged.length+')</option></select><h2>Question types</h2>'+
+  [["d2w","Definition, pick the word"],["w2d","Word, pick the definition"],["fib","Fill in the blank, pick the word"]].map(function(t){return'<label class="ck"><input type="checkbox" data-ty="'+t[0]+'" '+(qopts.types[t[0]]?"checked":"")+'> '+t[1]+'</label><br>'}).join("")+
+  '<p class="muted">Each word is asked once, in random order; types are mixed at random. Keys 1-4 answer, Enter goes next.</p><button class="b" id="go">Start quiz</button></div>';
+  $("sc").value=qopts.scope;
+  $("sc").onchange=function(){qopts.scope=this.value};
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ty]"),function(c){c.onchange=function(){qopts.types[c.getAttribute("data-ty")]=c.checked}});
+  $("go").onclick=function(){startQuiz([qopts.scope])};
+}
+function poolFor(s){return W.filter(function(x){return s==="new"?x.list===3:s==="review"?x.list!==3:s==="flagged"?flagged.indexOf(x.w)>=0:true}).map(function(x){return x.w})}
+function startQuiz(a){
+  var scope=a[0],pool=poolFor(scope),ts=TYPES.filter(function(t){return qopts.types[t]});
+  if(!ts.length){ts=TYPES.slice()}
+  if(!pool.length){alert("No words in that scope yet.");tab="quiz";Z=null;render();return}
+  Z={qs:shuf(pool).map(function(w){return makeQ(w,ts[Math.floor(Math.random()*ts.length)])}),i:0,score:0,missed:[],done:false,answered:false};
+  tab="quiz";render();
+}
+function qScreen(){
+  if(Z.i>=Z.qs.length){
+    var pct=Math.round(Z.score/Z.qs.length*100);
+    $("main").innerHTML='<div class="card"><h2 style="margin-top:0">Score: '+Z.score+' / '+Z.qs.length+' ('+pct+'%)</h2>'+(Z.missed.length?'<p>Missed words (auto-flagged):</p>'+Z.missed.map(function(w){return wordRow(BY[w])}).join(""):'<p>Perfect. No misses.</p>')+'<div class="row"><button class="b" id="rm" '+(Z.missed.length?"":"disabled")+'>Quiz missed words</button><button class="b sec" id="nq">New quiz</button></div></div>';
+    $("rm").onclick=function(){var m=Z.missed.slice();var ts=TYPES.filter(function(t){return qopts.types[t]});if(!ts.length)ts=TYPES;Z={qs:shuf(m).map(function(w){return makeQ(w,ts[Math.floor(Math.random()*ts.length)])}),i:0,score:0,missed:[],answered:false};render()};
+    $("nq").onclick=function(){Z=null;render()};nav();return}
+  var q=Z.qs[Z.i];Z.answered=false;
+  $("main").innerHTML='<div class="bar"><i style="width:'+(Z.i/Z.qs.length*100)+'%"></i></div><div class="card"><div class="muted">Question '+(Z.i+1)+' of '+Z.qs.length+' &middot; score '+Z.score+'</div><p>'+q.prompt+'</p><div id="ch">'+q.choices.map(function(c,k){return'<button class="opt" data-k="'+k+'"><span class="n">'+(k+1)+'</span>'+esc(c.text)+'</button>'}).join("")+'</div><div id="fb"></div></div>';
+  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){answer(+b.getAttribute("data-k"))}});
+}
+function answer(k){
+  if(!Z||Z.answered)return;var q=Z.qs[Z.i];if(!q||k<0||k>=q.choices.length)return;Z.answered=true;
+  var a=BY[q.word],right=k===q.answerIdx,bs=document.querySelectorAll(".opt");
+  Array.prototype.forEach.call(bs,function(b,i){b.disabled=true;if(i===q.answerIdx)b.classList.add("ok");else if(i===k)b.classList.add("bad")});
+  if(right)Z.score++;else{Z.missed.push(q.word);if(flagged.indexOf(q.word)<0){flagged.push(q.word);saveFlags()}nav()}
+  $("fb").innerHTML='<div class="fb '+(right?"ok":"bad")+'"><b>'+(right?"Correct.":"Not quite.")+'</b> <b>'+esc(a.w)+'</b> <span class="pos">'+a.pos+'</span>: '+esc(a.def)+'<div class="hook">'+esc(a.hook)+'</div>'+(right?"":'<div class="hook">You chose: '+esc(q.choices[k].w)+' - '+esc(BY[q.choices[k].w].def)+'</div>')+'</div><p><button class="b" id="nxt">'+(Z.i===Z.qs.length-1?"See score":"Next (Enter)")+'</button></p>';
+  $("nxt").onclick=nextQ;
+}
+function nextQ(){Z.i++;render()}
+function vPairs(){
+  $("main").innerHTML='<div class="card"><p class="muted" style="margin-top:0">Pairs that are easy to mix up, and one line on how to tell them apart. Words marked new are from List 3.</p>'+PAIRS.map(function(p){var f=function(w){return'<b>'+esc(w)+'</b> <span class="pos">'+BY[p[0]===w?p[0]:p[1]].pos+'</span>'};return'<div class="pair">'+f(p[0])+' vs. '+f(p[1])+(BY[p[0]].list===3||BY[p[1]].list===3?' <span class="tag">new</span>':'')+'<div>'+esc(p[2])+'</div></div>'}).join("")+'</div>';
+}
+function vFlagged(){
+  if(!flagged.length){$("main").innerHTML='<div class="card">No flagged words yet. Words you miss in a quiz are added here automatically.</div>';return}
+  $("main").innerHTML='<div class="card row"><button class="b" id="fq">Quiz flagged words ('+flagged.length+')</button><button class="b sec" id="fc">Clear all</button></div><div class="card">'+flagged.map(function(w){var x=BY[w];return'<div class="w"><b>'+esc(x.w)+'</b> <span class="pos">'+x.pos+'</span><div>'+esc(x.def)+'</div><div class="hook">'+esc(x.hook)+'</div><button class="b sec" style="min-height:40px;padding:6px 12px;margin-top:6px" data-r="'+esc(w)+'">Remove</button></div>'}).join("")+'</div>';
+  $("fq").onclick=function(){startQuiz(["flagged"])};
+  $("fc").onclick=function(){if(confirm("Clear all flagged words?")){flagged=[];saveFlags();render()}};
+  Array.prototype.forEach.call(document.querySelectorAll("[data-r]"),function(b){b.onclick=function(){flagged.splice(flagged.indexOf(b.getAttribute("data-r")),1);saveFlags();render()}});
+}
+document.addEventListener("keydown",function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target&&e.target.tagName;if(t==="SELECT"||t==="INPUT")return;
+  if(tab==="quiz"&&Z){
+    if(Z.i<Z.qs.length&&/^[1-4]$/.test(e.key)){answer(+e.key-1)}
+    else if(e.key==="Enter"&&Z.answered&&Z.i<Z.qs.length){e.preventDefault();nextQ()}
+  }else if(tab==="learn"){
+    if(e.key==="Enter"||e.key==="ArrowRight"){var n=W.filter(function(x){return x.list===3}).length;if(learnI<n){learnI++;vLearn()}}
+    else if(e.key==="ArrowLeft"&&learnI>0){learnI--;vLearn()}
+  }
+});
+window.VOCAB={W:W,makeQ:makeQ,TYPES:TYPES,PAIRS:PAIRS};
+render();
+</script></body></html>
